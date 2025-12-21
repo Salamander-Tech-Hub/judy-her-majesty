@@ -5,9 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { Plus, LogOut, Users, FileText, BookOpen } from "lucide-react";
+import { Plus, LogOut, Users, FileText, BookOpen, HelpCircle, ChevronDown, ChevronUp } from "lucide-react";
 import judyMascot from "@/assets/judy.png";
 import { handleDatabaseError } from "@/lib/errorHandler";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import GuideContent from "@/components/GuideContent";
 
 interface Judy {
   id: string;
@@ -27,6 +29,7 @@ const Dashboard = () => {
   const [user, setUser] = useState<any>(null);
   const [judies, setJudies] = useState<JudyWithAdjudicators[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isGuideOpen, setIsGuideOpen] = useState(false);
 
   useEffect(() => {
     initializeAuth();
@@ -302,6 +305,24 @@ const Dashboard = () => {
             })}
           </div>
         )}
+
+        {/* Guide Section */}
+        <Collapsible open={isGuideOpen} onOpenChange={setIsGuideOpen} className="mt-8">
+          <CollapsibleTrigger asChild>
+            <Button variant="outline" className="w-full gap-2 mb-4">
+              <HelpCircle className="w-4 h-4" />
+              Platform Guide
+              {isGuideOpen ? <ChevronUp className="w-4 h-4 ml-auto" /> : <ChevronDown className="w-4 h-4 ml-auto" />}
+            </Button>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <Card className="border-border/50">
+              <CardContent className="pt-6">
+                <GuideContent showCTA={false} />
+              </CardContent>
+            </Card>
+          </CollapsibleContent>
+        </Collapsible>
       </main>
     </div>
   );
