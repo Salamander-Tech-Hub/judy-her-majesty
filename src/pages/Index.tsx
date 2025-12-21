@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Users, BarChart3, Lock, Zap, CheckCircle } from "lucide-react";
+import { Users, BarChart3, Lock, Zap, CheckCircle, Twitter, Github, Send } from "lucide-react";
 import judyMascot from "@/assets/judy.png";
 const Index = () => {
   const navigate = useNavigate();
@@ -145,7 +145,18 @@ const Index = () => {
 
       {/* Footer */}
       <footer className="border-t border-border/50 py-8 relative z-10">
-        <div className="container mx-auto px-4 text-center text-muted-foreground space-y-2">
+        <div className="container mx-auto px-4 text-center text-muted-foreground space-y-4">
+          <div className="flex justify-center gap-4">
+            <a href="https://twitter.com/andrewkimjoseph" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full hover:bg-secondary/30 transition-colors">
+              <Twitter className="w-5 h-5 hover:text-primary transition-colors" />
+            </a>
+            <a href="https://github.com/andrewkimjoseph" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full hover:bg-secondary/30 transition-colors">
+              <Github className="w-5 h-5 hover:text-primary transition-colors" />
+            </a>
+            <a href="https://t.me/andrewkimjoseph" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full hover:bg-secondary/30 transition-colors">
+              <Send className="w-5 h-5 hover:text-primary transition-colors" />
+            </a>
+          </div>
           <p className="text-sm">© 2025 Judy <span className="mx-2 text-border">•</span> Built for hackathon communities.</p>
           <p className="text-xs opacity-75">
             Created with <span className="text-primary">❤️</span> by <span className="font-medium text-foreground/80">Andrew Kim Joseph</span> for <span className="font-medium text-foreground/80">Salamander Tech Hub</span>
