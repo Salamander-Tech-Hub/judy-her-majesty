@@ -145,8 +145,11 @@ const Index = () => {
 
       {/* Footer */}
       <footer className="border-t border-border/50 py-8 relative z-10">
-        <div className="container mx-auto px-4 text-center text-muted-foreground">
-          <p>© 2025 Judy. Built for hackathon communities. Created with ❤️ by Andrew Kim Joseph, for Salamander Tech Hub</p>
+        <div className="container mx-auto px-4 text-center text-muted-foreground space-y-2">
+          <p className="text-sm">© 2025 Judy. Built for hackathon communities.</p>
+          <p className="text-xs opacity-75">
+            Created with <span className="text-primary">❤️</span> by <span className="font-medium text-foreground/80">Andrew Kim Joseph</span> for <span className="font-medium text-foreground/80">Salamander Tech Hub</span>
+          </p>
         </div>
       </footer>
     </div>;
