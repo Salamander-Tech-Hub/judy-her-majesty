@@ -56,6 +56,15 @@ const GuideContent = ({ showCTA = true }: GuideContentProps) => {
           Before using Judy, you need to create an account. All users (creators and adjudicators) must have registered accounts.
         </p>
         
+        <Card className="bg-amber-500/10 border-amber-500/20 mb-6">
+          <CardContent className="pt-4">
+            <p className="text-sm">
+              <strong>Important for Creators:</strong> Before you can create a Judy, you need at least <strong>3 adjudicators</strong> who have already signed up. 
+              Make sure your adjudicators create their accounts first, then you can add them by email when setting up your campaign.
+            </p>
+          </CardContent>
+        </Card>
+        
         {/* Actual Auth UI Mock */}
         <div className="border rounded-lg p-6 bg-gradient-hero mb-4">
           <div className="w-full max-w-md mx-auto space-y-6">
