@@ -21,7 +21,6 @@ export type Database = {
           creator_id: string
           criteria: string | null
           id: string
-          is_test: boolean
           locked: boolean
           title: string
         }
@@ -31,7 +30,6 @@ export type Database = {
           creator_id: string
           criteria?: string | null
           id?: string
-          is_test?: boolean
           locked?: boolean
           title: string
         }
@@ -41,7 +39,6 @@ export type Database = {
           creator_id?: string
           criteria?: string | null
           id?: string
-          is_test?: boolean
           locked?: boolean
           title?: string
         }

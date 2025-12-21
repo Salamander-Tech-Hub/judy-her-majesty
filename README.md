@@ -180,7 +180,6 @@ A "Judy" is an adjudication campaign. As a creator, you'll go through 5 steps:
 
 #### Step 1: Campaign Details
 - Enter a descriptive campaign title (e.g., "TechHacks 2024 Final Round")
-- Optionally toggle "Test Campaign" - test campaigns are only visible to creator and adjudicators
 
 #### Step 2: Criteria (Optional)
 - Add adjudication guidelines or criteria that adjudicators should follow when scoring
@@ -239,7 +238,6 @@ After logging in, your dashboard shows:
 
 - **My Judies**: Campaigns you created
 - **Judies I'm Adjudicating**: Campaigns where you're an invited adjudicator
-- **All Judies**: All public campaigns (non-test campaigns)
 
 #### Results Page
 

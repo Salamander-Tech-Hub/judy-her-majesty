@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Switch } from "@/components/ui/switch";
+
 import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, Plus, X } from "lucide-react";
 import judyMascot from "@/assets/judy.png";
@@ -24,7 +24,6 @@ const CreateJudy = () => {
   
   // Step 1: Title
   const [title, setTitle] = useState("");
-  const [isTest, setIsTest] = useState(false);
   
   // Step 2: Criteria
   const [criteria, setCriteria] = useState("");
@@ -143,7 +142,6 @@ const CreateJudy = () => {
           criteria: criteria || null,
           categories: categories as any,
           creator_id: user.id,
-          is_test: isTest,
         }])
         .select()
         .single();
@@ -255,32 +253,14 @@ const CreateJudy = () => {
           <CardContent className="space-y-6">
             {/* Step 1: Title */}
             {step === 1 && (
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="title">Campaign Title</Label>
-                  <Input
-                    id="title"
-                    placeholder="e.g., TechHacks 2024 Final Round"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                  />
-                </div>
-                
-                <div className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
-                  <div className="space-y-0.5">
-                    <Label htmlFor="is-test" className="text-base font-medium">
-                      Test Campaign
-                    </Label>
-                    <p className="text-sm text-muted-foreground">
-                      Test campaigns are only visible to creator and adjudicators
-                    </p>
-                  </div>
-                  <Switch
-                    id="is-test"
-                    checked={isTest}
-                    onCheckedChange={setIsTest}
-                  />
-                </div>
+              <div className="space-y-2">
+                <Label htmlFor="title">Campaign Title</Label>
+                <Input
+                  id="title"
+                  placeholder="e.g., TechHacks 2024 Final Round"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                />
               </div>
             )}
 

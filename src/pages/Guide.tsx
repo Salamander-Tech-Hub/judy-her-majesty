@@ -181,16 +181,6 @@ const Guide = () => {
                     </div>
                   </div>
                   
-                  <div className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
-                    <div className="space-y-0.5">
-                      <label className="text-base font-medium">Test Campaign</label>
-                      <p className="text-sm text-muted-foreground">
-                        Test campaigns are only visible to creator and adjudicators
-                      </p>
-                    </div>
-                    <div className="w-11 h-6 bg-muted rounded-full" />
-                  </div>
-
                   <div className="flex justify-end">
                     <Button className="gap-2 bg-gradient-primary">
                       Next <ArrowRight className="w-4 h-4" />
