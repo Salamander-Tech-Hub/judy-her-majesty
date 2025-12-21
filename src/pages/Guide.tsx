@@ -12,7 +12,7 @@ const Guide = () => {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
             <img src={judyMascot} alt="Judy" className="w-8 h-8 rounded-lg object-cover" />
-            <span className="font-display text-xl font-bold">Judy</span>
+            <span className="font-display text-xl font-bold">Judy, Her Majesty</span>
           </Link>
           <div className="flex items-center gap-3">
             <Link to="/auth">

@@ -84,7 +84,7 @@ const Auth = () => {
           <div className="flex justify-center mb-4">
             <img src={judyMascot} alt="Judy" className="w-20 h-20 rounded-2xl shadow-glow object-cover" />
           </div>
-          <h1 className="text-4xl font-display font-bold text-foreground">Judy</h1>
+          <h1 className="text-4xl font-display font-bold text-foreground">Judy, Her Majesty</h1>
           <p className="text-muted-foreground">Collaborative Hackathon Adjudication</p>
         </div>
 

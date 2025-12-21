@@ -457,7 +457,7 @@ const GuideContent = ({ showCTA = true }: GuideContentProps) => {
               <div className="flex items-center gap-3">
                 <img src={judyMascot} alt="Judy" className="w-10 h-10 rounded-lg object-cover" />
                 <div>
-                  <h1 className="text-2xl font-display font-bold">Judy</h1>
+                  <h1 className="text-2xl font-display font-bold">Judy, Her Majesty</h1>
                   <p className="text-sm text-muted-foreground">creator@email.com</p>
                 </div>
               </div>

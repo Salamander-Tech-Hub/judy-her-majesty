@@ -157,7 +157,7 @@ const Index = () => {
               <Send className="w-5 h-5 hover:text-primary transition-colors" />
             </a>
           </div>
-          <p className="text-sm">© 2025 Judy <span className="mx-2 text-border">•</span> Built for hackathon communities.</p>
+          <p className="text-sm">© 2025 Judy, Her Majesty <span className="mx-2 text-border">•</span> Built for hackathon communities.</p>
           <p className="text-xs opacity-75">
             Created with <span className="text-primary">❤️</span> by <span className="font-medium text-foreground/80">Andrew Kim Joseph</span> for <a href="https://github.com/Salamander-Tech-Hub" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground/80 hover:text-primary transition-colors underline-offset-2 hover:underline">Salamander Tech Hub</a>
           </p>

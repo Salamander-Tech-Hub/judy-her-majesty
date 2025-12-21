@@ -161,7 +161,7 @@ const Dashboard = () => {
           >
             <img src={judyMascot} alt="Judy" className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg shrink-0 object-cover" />
             <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl font-display font-bold">Judy</h1>
+              <h1 className="text-xl sm:text-2xl font-display font-bold">Judy, Her Majesty</h1>
               {user && (
                 <p className="text-xs sm:text-sm text-muted-foreground truncate">{user.email}</p>
               )}
