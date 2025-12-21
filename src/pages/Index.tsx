@@ -54,7 +54,7 @@ const Index = () => {
           <div className="space-y-3 sm:space-y-4">
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold text-foreground opacity-0 animate-slide-up" style={{
             animationDelay: "0.2s"
-          }}>Judy</h1>
+          }}>Judy, Her Majesty</h1>
             <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground max-w-2xl px-4 opacity-0 animate-slide-up" style={{
             animationDelay: "0.4s"
           }}>
