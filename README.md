@@ -1,4 +1,4 @@
-# Judy - Hackathon Adjudication Platform
+# Judy, Her Majesty - Hackathon Adjudication Platform
 
 <p align="center">
   <img src="src/assets/judy.png" alt="Judy the Judge - Mascot" width="150" />
@@ -11,7 +11,7 @@
   <a href="https://supabase.com/"><img src="https://img.shields.io/badge/Supabase-3ECF8E?logo=supabase&logoColor=white" alt="Supabase"></a>
 </p>
 
-Judy is a comprehensive web-based adjudication platform designed specifically for hackathons and competitive events. It streamlines the judging process by providing creators with tools to manage adjudicators, teams, and scoring criteria, while offering adjudicators an intuitive interface to score and provide feedback on participating teams.
+Judy, Her Majesty is a comprehensive web-based adjudication platform designed specifically for hackathons and competitive events. It streamlines the judging process by providing creators with tools to manage adjudicators, teams, and scoring criteria, while offering adjudicators an intuitive interface to score and provide feedback on participating teams.
 
 **Live Demo**: [https://lovable.dev/projects/6cacd309-70f3-4615-b42e-ac9bc1176130](https://lovable.dev/projects/6cacd309-70f3-4615-b42e-ac9bc1176130)
 
