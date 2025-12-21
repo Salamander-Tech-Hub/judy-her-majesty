@@ -16,7 +16,6 @@ interface Judy {
   locked: boolean;
   categories: any;
   creator_id: string;
-  is_test: boolean;
 }
 
 interface JudyWithAdjudicators extends Judy {
