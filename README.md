@@ -5,15 +5,13 @@
 </p>
 
 <p align="center">
-  <a href="https://lovable.dev"><img src="https://img.shields.io/badge/Built%20with-Lovable-ff69b4" alt="Built with Lovable"></a>
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white" alt="TypeScript"></a>
   <a href="https://reactjs.org/"><img src="https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB" alt="React"></a>
   <a href="https://supabase.com/"><img src="https://img.shields.io/badge/Supabase-3ECF8E?logo=supabase&logoColor=white" alt="Supabase"></a>
+  <a href="https://vitejs.dev/"><img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white" alt="Vite"></a>
 </p>
 
 Judy, Her Majesty is a comprehensive web-based adjudication platform designed specifically for hackathons and competitive events. It streamlines the judging process by providing creators with tools to manage adjudicators, teams, and scoring criteria, while offering adjudicators an intuitive interface to score and provide feedback on participating teams.
-
-**Live Demo**: [https://lovable.dev/projects/6cacd309-70f3-4615-b42e-ac9bc1176130](https://lovable.dev/projects/6cacd309-70f3-4615-b42e-ac9bc1176130)
 
 ---
 
@@ -66,6 +64,7 @@ The platform is designed with a mobile-responsive interface, optimized for table
 - View completion progress in real-time
 - Remove adjudicators if needed
 - Adjudicators automatically linked when they sign up with invited email
+- **Prevent self-adjudication**: Creators cannot add their own email as an adjudicator
 
 #### 🏆 Team Management
 - Add teams with unique names and sequential numbers
@@ -144,17 +143,18 @@ The platform is designed with a mobile-responsive interface, optimized for table
 - **React Hook Form** - Form management
 - **Zod** - Schema validation
 
-### Backend (Lovable Cloud)
+### Backend
 - **Supabase** - Backend as a Service
   - **PostgreSQL** - Relational database
   - **Supabase Auth** - Authentication (email/password)
   - **Row Level Security (RLS)** - Data access policies
-  - **Realtime** - Live data synchronization (planned)
+  - **Supabase MCP** - Database migrations and management
 
 ### Development Tools
 - **ESLint** - Code linting
 - **TypeScript Compiler** - Type checking
-- **Bun** - Package manager (alternative to npm)
+- **Bun** / **npm** - Package manager
+- **Vite** - Development server and build tool
 
 ---
 
@@ -206,6 +206,8 @@ Invite judges by their email address.
 > **Important**: Adjudicators must have an existing account before they can be added. You need at least 3 adjudicators (including yourself).
 
 > **Note**: You (the creator) are automatically added to the adjudicator list, but **you cannot score teams in your own Judy**. You can only view results and manage the campaign. Make sure to invite at least 2 other adjudicators who will do the actual scoring.
+
+> **Security**: You cannot add your own email address as an adjudicator in the invitation step.
 
 #### Step 5: Teams
 Add the teams that will be scored. Each team needs a unique name.
@@ -477,6 +479,8 @@ Individual adjudicator scores for teams.
 }
 ```
 
+For detailed database setup instructions, see [SUPABASE.md](./SUPABASE.md).
+
 ---
 
 ## 🚀 Getting Started
@@ -486,13 +490,14 @@ Individual adjudicator scores for teams.
 - **Node.js** (v18 or higher) - [Install via nvm](https://github.com/nvm-sh/nvm)
 - **npm** or **bun** - Package manager
 - **Git** - Version control
+- **Supabase Account** - [Sign up for free](https://supabase.com/)
 
 ### Installation
 
 1. **Clone the repository**
    ```bash
    git clone <YOUR_GIT_URL>
-   cd <YOUR_PROJECT_NAME>
+   cd judy-her-majesty
    ```
 
 2. **Install dependencies**
@@ -504,23 +509,36 @@ Individual adjudicator scores for teams.
 
 3. **Environment Setup**
    
-   The project uses Lovable Cloud (Supabase), so environment variables are pre-configured. The `.env` file contains:
-   ```
-   VITE_SUPABASE_URL=<auto-configured>
-   VITE_SUPABASE_PUBLISHABLE_KEY=<auto-configured>
-   VITE_SUPABASE_PROJECT_ID=<auto-configured>
+   Copy the example environment file and fill in your Supabase credentials:
+   ```bash
+   cp .env.example .env.local
    ```
    
-   **Note**: Do NOT edit the `.env` file manually. It's managed by the Lovable Cloud integration.
+   Edit `.env.local` with your Supabase project details:
+   ```env
+   VITE_SUPABASE_PROJECT_ID="your-project-id"
+   VITE_SUPABASE_PUBLISHABLE_KEY="sb_publishable_your-key"
+   VITE_SUPABASE_URL="https://your-project-id.supabase.co"
+   ```
+   
+   Get these values from your [Supabase Dashboard](https://supabase.com/dashboard):
+   - Go to your project settings
+   - Navigate to API settings
+   - Copy the Project URL and Publishable Key
+   - The Project ID is in your project URL
 
-4. **Start the development server**
+4. **Set up the database**
+   
+   Follow the instructions in [SUPABASE.md](./SUPABASE.md) to create the database tables and policies using Supabase MCP tools.
+
+5. **Start the development server**
    ```bash
    npm run dev
    # or
    bun dev
    ```
 
-5. **Open your browser**
+6. **Open your browser**
    
    Navigate to `http://localhost:5173` (or the port shown in your terminal)
 
@@ -595,6 +613,7 @@ sequenceDiagram
 
 **Restrictions:**
 - Cannot adjudicate their own campaigns
+- Cannot add their own email as an adjudicator
 - Cannot unlock campaigns once locked (only creators can)
 
 ### Adjudicator Workflow
@@ -672,7 +691,7 @@ Judy uses PostgreSQL Row Level Security (RLS) to enforce fine-grained access con
 
 | Policy Name | Command | Condition | Description |
 |------------|---------|-----------|-------------|
-| Authenticated users can view all judies | SELECT | `true` | All logged-in users can see all campaigns |
+| Users can view judies based on role | SELECT | Creator or adjudicator | Users can see campaigns they're involved in |
 | Users can create judies | INSERT | `auth.uid() = creator_id` | Users can only create campaigns as themselves |
 | Creators can update their judies | UPDATE | `auth.uid() = creator_id` | Only campaign creator can modify it |
 | Creators can delete their judies | DELETE | `auth.uid() = creator_id` | Only campaign creator can delete it |
@@ -681,7 +700,7 @@ Judy uses PostgreSQL Row Level Security (RLS) to enforce fine-grained access con
 
 | Policy Name | Command | Condition | Description |
 |------------|---------|-----------|-------------|
-| Authenticated users can view all adjudicators | SELECT | `true` | All users can see who's adjudicating |
+| Creators and adjudicators can view adjudicators | SELECT | Creator or adjudicator check | Users can see who's adjudicating |
 | Creators can insert adjudicators | INSERT | Judy creator check | Only creator can add adjudicators |
 | Adjudicators can update their own status | UPDATE | `user_id = auth.uid()` OR email match | Adjudicators can claim invitations |
 | Creators can delete adjudicators | DELETE | Judy creator check | Only creator can remove adjudicators |
@@ -694,7 +713,7 @@ Judy uses PostgreSQL Row Level Security (RLS) to enforce fine-grained access con
 
 | Policy Name | Command | Condition | Description |
 |------------|---------|-----------|-------------|
-| Authenticated users can view all teams | SELECT | `true` | All users can see team lists |
+| Creators and adjudicators can view teams | SELECT | Creator or adjudicator check | Users can see team lists |
 | Creators can insert teams | INSERT | Judy creator check | Only creator can add teams |
 | Creators can update teams | UPDATE | Judy creator check | Only creator can modify teams |
 | Creators can delete teams | DELETE | Judy creator check | Only creator can remove teams |
@@ -703,7 +722,7 @@ Judy uses PostgreSQL Row Level Security (RLS) to enforce fine-grained access con
 
 | Policy Name | Command | Condition | Description |
 |------------|---------|-----------|-------------|
-| Authenticated users can view all scores | SELECT | `true` | All users can see all scores (transparency) |
+| Creators and adjudicators can view scores | SELECT | Creator or adjudicator check | Users can see scores (transparency) |
 | Adjudicators can insert their own scores | INSERT | Is adjudicator AND NOT locked | Adjudicators can add scores if campaign open |
 | Adjudicators can update their own scores | UPDATE | `adjudicator_id = auth.uid()` AND NOT locked | Adjudicators can modify own scores if unlocked |
 | **DELETE not allowed** | DELETE | N/A | Scores cannot be deleted (audit trail) |
@@ -729,8 +748,10 @@ BEGIN
     AND user_id = _user_id
   );
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE sql STABLE SECURITY DEFINER;
 ```
+
+For complete database setup instructions, see [SUPABASE.md](./SUPABASE.md).
 
 ---
 
@@ -807,9 +828,9 @@ await supabase.from("judy_scores").upsert({
 
 #### Adding a New Database Column
 1. **DO NOT** manually edit `src/integrations/supabase/types.ts`
-2. Use Lovable Cloud UI to modify schema, or
-3. Write migration SQL if using CLI
-4. Types will regenerate automatically
+2. Use Supabase MCP tools to create migrations (see [SUPABASE.md](./SUPABASE.md))
+3. Or use Supabase Dashboard to modify schema
+4. Regenerate types using Supabase CLI or Dashboard
 
 #### Styling Guidelines
 - Use Tailwind CSS utility classes
@@ -828,6 +849,7 @@ await supabase.from("judy_scores").upsert({
    - Create Judy with multiple adjudicators
    - Add teams
    - Lock and unlock campaign
+   - Verify you cannot add your own email as adjudicator
 
 3. **Test adjudicator workflow**:
    - Sign up with invited email
@@ -845,9 +867,11 @@ await supabase.from("judy_scores").upsert({
 ## 📁 Project Structure
 
 ```
-judy/
-├── .env                          # Environment variables (auto-generated)
+judy-her-majesty/
+├── .env.example                  # Example environment variables
+├── .env.local                    # Your local environment (gitignored)
 ├── README.md                     # This file
+├── SUPABASE.md                   # Database setup guide
 ├── package.json                  # Dependencies and scripts
 ├── tailwind.config.ts            # Tailwind CSS configuration
 ├── tsconfig.json                 # TypeScript configuration
@@ -891,16 +915,13 @@ judy/
 │   │   └── use-toast.ts          # Toast notifications
 │   │
 │   ├── lib/
-│   │   └── utils.ts              # Utility functions (cn, etc.)
+│   │   ├── utils.ts              # Utility functions (cn, etc.)
+│   │   └── errorHandler.ts       # Error handling utilities
 │   │
 │   └── integrations/
 │       └── supabase/
-│           ├── client.ts         # Supabase client (auto-generated)
+│           ├── client.ts         # Supabase client configuration
 │           └── types.ts          # Database types (auto-generated)
-│
-├── supabase/
-│   ├── config.toml               # Supabase configuration
-│   └── migrations/               # Database migrations (if any)
 │
 └── .gitignore                    # Git ignore rules
 ```
@@ -911,34 +932,43 @@ judy/
 - **`src/pages/CreateJudy.tsx`**: Judy creation logic with validation
 - **`src/pages/Adjudication.tsx`**: Scoring interface with real-time calculations
 - **`src/pages/Results.tsx`**: Results display, team management, locking
-- **`src/integrations/supabase/client.ts`**: Supabase client (DO NOT EDIT)
-- **`src/integrations/supabase/types.ts`**: Auto-generated types (DO NOT EDIT)
+- **`src/integrations/supabase/client.ts`**: Supabase client configuration
+- **`src/integrations/supabase/types.ts`**: Auto-generated types (regenerate after schema changes)
+- **`SUPABASE.md`**: Database setup and migration guide
 
 ---
 
 ## 🤝 Contributing
 
-This project was built using [Lovable](https://lovable.dev), an AI-powered web development platform. 
+We welcome contributions! Here's how you can help:
 
 ### Making Changes
 
-1. **Via Lovable** (Recommended):
-   - Visit the [project page](https://lovable.dev/projects/6cacd309-70f3-4615-b42e-ac9bc1176130)
-   - Use natural language prompts to make changes
-   - Changes are committed automatically
+1. **Fork and Clone**:
+   ```bash
+   git clone <YOUR_FORK_URL>
+   cd judy-her-majesty
+   ```
 
-2. **Via Local Development**:
-   - Fork and clone the repository
-   - Create a feature branch: `git checkout -b feature/amazing-feature`
-   - Make your changes
-   - Commit: `git commit -m 'Add amazing feature'`
-   - Push: `git push origin feature/amazing-feature`
-   - Open a Pull Request
+2. **Create a Feature Branch**:
+   ```bash
+   git checkout -b feature/amazing-feature
+   ```
 
-3. **Via GitHub**:
-   - Navigate to the file you want to edit
-   - Click the pencil icon (Edit)
-   - Make changes and commit directly
+3. **Make Your Changes**:
+   - Follow the code style and patterns
+   - Add tests if applicable
+   - Update documentation as needed
+
+4. **Commit Your Changes**:
+   ```bash
+   git commit -m 'Add amazing feature'
+   ```
+
+5. **Push and Open a Pull Request**:
+   ```bash
+   git push origin feature/amazing-feature
+   ```
 
 ### Development Guidelines
 
@@ -948,6 +978,15 @@ This project was built using [Lovable](https://lovable.dev), an AI-powered web d
 - **Type safety**: Use TypeScript types properly
 - **Component reuse**: Leverage shadcn/ui components
 - **Security first**: Never bypass RLS policies
+- **Documentation**: Update README.md and SUPABASE.md when making significant changes
+
+### Code Style
+
+- Use TypeScript for all new code
+- Follow React best practices (functional components, hooks)
+- Use Tailwind CSS for styling
+- Prefer shadcn/ui components over custom implementations
+- Write clear, descriptive commit messages
 
 ---
 
@@ -959,31 +998,34 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 🙏 Acknowledgments
 
-- **Lovable** - AI-powered development platform
-- **Supabase** - Backend infrastructure
+- **Supabase** - Backend infrastructure and database
 - **shadcn/ui** - Component library
 - **Radix UI** - Accessible primitives
 - **Tailwind CSS** - Styling framework
+- **React Team** - Amazing framework
+- **Vite Team** - Fast build tool
 
 ---
 
 ## 📞 Support
 
 For issues, questions, or feature requests:
-- **Project URL**: [https://lovable.dev/projects/6cacd309-70f3-4615-b42e-ac9bc1176130](https://lovable.dev/projects/6cacd309-70f3-4615-b42e-ac9bc1176130)
-- **Lovable Discord**: [Join the community](https://discord.com/channels/1119885301872070706/1280461670979993613)
-- **Documentation**: [https://docs.lovable.dev/](https://docs.lovable.dev/)
+
+- **GitHub Issues**: Open an issue on the repository
+- **Documentation**: Check [SUPABASE.md](./SUPABASE.md) for database setup
+- **Supabase Docs**: [https://supabase.com/docs](https://supabase.com/docs)
 
 ---
 
 ## 🎓 Learning Resources
 
-- [Lovable Quickstart Guide](https://docs.lovable.dev/user-guides/quickstart)
 - [Supabase Documentation](https://supabase.com/docs)
 - [React Documentation](https://react.dev/)
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/)
 - [Tailwind CSS Documentation](https://tailwindcss.com/docs)
 - [shadcn/ui Documentation](https://ui.shadcn.com/)
+- [Vite Documentation](https://vitejs.dev/)
 
 ---
 
-**Built with ❤️ using Lovable**
+**Built with ❤️ for hackathon communities**
