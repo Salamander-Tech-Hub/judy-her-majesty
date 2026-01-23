@@ -75,6 +75,13 @@ const CreateJudy = () => {
   const addAdjudicator = async () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (adjudicatorEmail && emailRegex.test(adjudicatorEmail)) {
+      // Check if user is trying to add their own email
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user && user.email && adjudicatorEmail.toLowerCase() === user.email.toLowerCase()) {
+        toast.error("You cannot add your own email as an adjudicator");
+        return;
+      }
+      
       if (!adjudicators.includes(adjudicatorEmail)) {
         // Check if the user exists in the system using boolean function
         const { data: userExists } = await supabase.rpc('user_exists_by_email', {
