@@ -15,7 +15,7 @@ Judy, Her Majesty is a comprehensive web-based adjudication platform designed sp
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
 - [Key Features](#key-features)
@@ -24,8 +24,8 @@ Judy, Her Majesty is a comprehensive web-based adjudication platform designed sp
 - [Architecture](#architecture)
 - [Database Schema](#database-schema)
 - [Getting Started](#getting-started)
-- [User Roles & Workflows](#user-roles--workflows)
-- [Security & RLS Policies](#security--rls-policies)
+- [User Roles & Workflows](#user-roles-workflows)
+- [Security & RLS Policies](#security-rls-policies)
 - [Development](#development)
 - [Project Structure](#project-structure)
 - [Contributing](#contributing)
@@ -33,7 +33,7 @@ Judy, Her Majesty is a comprehensive web-based adjudication platform designed sp
 
 ---
 
-## 🎯 Overview
+## Overview
 
 Judy transforms the traditionally chaotic hackathon judging process into a structured, transparent, and efficient workflow. The platform addresses common pain points such as:
 
@@ -47,18 +47,18 @@ The platform is designed with a mobile-responsive interface, optimized for table
 
 ---
 
-## ✨ Key Features
+## Key Features
 
 ### For Campaign Creators
 
-#### 🎪 Campaign (Judy) Creation
+#### Campaign (Judy) Creation
 - Create unlimited adjudication campaigns ("Judies")
 - Define custom scoring categories with individual maximum scores
 - Set up teams with unique names and numbers
 - Invite adjudicators via email
 - **Constraints**: Minimum 3 adjudicators, minimum 1 team
 
-#### 👥 Adjudicator Management
+#### Adjudicator Management
 - Invite unlimited adjudicators by email
 - Track invitation status (pending/accepted/completed)
 - View completion progress in real-time
@@ -66,19 +66,19 @@ The platform is designed with a mobile-responsive interface, optimized for table
 - Adjudicators automatically linked when they sign up with invited email
 - **Prevent self-adjudication**: Creators cannot add their own email as an adjudicator
 
-#### 🏆 Team Management
+#### Team Management
 - Add teams with unique names and sequential numbers
 - Edit team details after creation
 - Delete teams (with automatic cleanup of associated scores)
 - Enforce uniqueness for team names and numbers within each Judy
 
-#### 🔒 Campaign Control
+#### Campaign Control
 - Lock campaigns to prevent further score modifications
 - Unlock campaigns to allow continued adjudication
 - Update campaign details and categories
 - Delete campaigns (cascading delete of all related data)
 
-#### 📊 Comprehensive Results View
+#### Comprehensive Results View
 - **Final Rankings**: Sorted leaderboard by average scores
 - **Team Remarks**: View all adjudicator feedback per team
 - **Detailed Scores by Adjudicator**: 
@@ -90,7 +90,7 @@ The platform is designed with a mobile-responsive interface, optimized for table
 
 ### For Adjudicators
 
-#### 📝 Scoring Interface
+#### Scoring Interface
 - Table-based scoring layout showing all teams and categories
 - Real-time total score calculation per team
 - Maximum score validation (prevents exceeding limits)
@@ -98,36 +98,36 @@ The platform is designed with a mobile-responsive interface, optimized for table
 - Auto-save functionality on input blur
 - Visual feedback for saved scores
 
-#### 🔍 Transparency
+#### Transparency
 - View all open Judies (even those not assigned to)
 - Access results for any Judy
 - See detailed scores from all adjudicators
 - Identify own scores in results view
 
-#### 🚫 Integrity Features
+#### Integrity Features
 - **Creators cannot adjudicate their own Judies**
 - Redirect to dashboard with error if creator attempts to access their own adjudication page
 
 ### For All Users
 
-#### 🌐 Open Access
+#### Open Access
 - All authenticated users can view all Judies
 - Results are publicly accessible to signed-in users
 - Promotes transparency and learning
 
-#### 📱 Responsive Design
+#### Responsive Design
 - Optimized for tablets (common at hackathons)
 - Works seamlessly on desktop
 - Mobile-friendly interface
 
-#### 🔄 Real-time Updates
+#### Real-time Updates
 - Manual refresh buttons on key pages
 - Logo click to reload/navigate
 - Live score calculations
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 ### Frontend
 - **React 18.3** - UI library
@@ -158,7 +158,7 @@ The platform is designed with a mobile-responsive interface, optimized for table
 
 ---
 
-## 📖 Platform Guide
+## Platform Guide
 
 This section provides a step-by-step guide on how to use Judy for hackathon adjudication.
 
@@ -282,7 +282,7 @@ As a creator, you can permanently delete a Judy if it's no longer needed.
 
 ---
 
-## 🏗 Architecture
+## Architecture
 
 ### Application Flow
 
@@ -358,7 +358,7 @@ src/
 
 ---
 
-## 🗄 Database Schema
+## Database Schema
 
 ### Entity Relationship Diagram
 
@@ -483,7 +483,7 @@ For detailed database setup instructions, see [SUPABASE.md](./SUPABASE.md).
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -556,7 +556,7 @@ For detailed database setup instructions, see [SUPABASE.md](./SUPABASE.md).
 
 ---
 
-## 👤 User Roles & Workflows
+## User Roles & Workflows
 
 ### Campaign Creator Workflow
 
@@ -683,7 +683,7 @@ This promotes transparency and allows users to learn from other events.
 
 ---
 
-## 🔐 Security & RLS Policies
+## Security & RLS Policies
 
 Judy uses PostgreSQL Row Level Security (RLS) to enforce fine-grained access control at the database level. All policies follow the principle of least privilege.
 
@@ -755,7 +755,7 @@ For complete database setup instructions, see [SUPABASE.md](./SUPABASE.md).
 
 ---
 
-## 💻 Development
+## Development
 
 ### Code Structure
 
@@ -864,7 +864,7 @@ await supabase.from("judy_scores").upsert({
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 judy-her-majesty/
@@ -938,7 +938,7 @@ judy-her-majesty/
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 We welcome contributions! Here's how you can help:
 
@@ -990,13 +990,13 @@ We welcome contributions! Here's how you can help:
 
 ---
 
-## 📜 License
+## License
 
 This project is open source and available under the [MIT License](LICENSE).
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - **Supabase** - Backend infrastructure and database
 - **shadcn/ui** - Component library
@@ -1007,7 +1007,7 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ---
 
-## 📞 Support
+## Support
 
 For issues, questions, or feature requests:
 
@@ -1017,7 +1017,7 @@ For issues, questions, or feature requests:
 
 ---
 
-## 🎓 Learning Resources
+## Learning Resources
 
 - [Supabase Documentation](https://supabase.com/docs)
 - [React Documentation](https://react.dev/)
