@@ -1,0 +1,2 @@
+# Local only. Ignored in production, where Cloudflare Access supplies the email.
+DEV_USER_EMAIL=organizer@example.com
